@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vedhaa R - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #e8eef3 0%, #d5dce6 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+        }
+
+        .animate-on-scroll.animated {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            animation: slideDown 0.5s ease;
+        }
+
+        nav h1 {
+            color: #fff;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: #3498db;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: #3498db;
+        }
+
+        /* Scroll Progress Bar */
+        #scrollProgress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, #2c3e50, #3498db);
+            z-index: 9999;
+            transition: width 0.1s;
+        }
+
+        /* Hero Section - Compact */
+        .hero {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 3rem 2rem;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(52, 152, 219, 0.1) 0%, transparent 50%);
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-left {
+            flex: 0 0 220px;
+            display: flex;
+            justify-content: center;
+            animation: fadeInLeft 0.8s ease;
+        }
+
+        .profile-photo {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 4px solid rgba(52, 152, 219, 0.3);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            object-fit: cover;
+            background: #fff;
+            transition: all 0.4s ease;
+        }
+
+        .profile-photo:hover {
+            transform: scale(1.03);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-right {
+            flex: 1;
+            animation: fadeInRight 0.8s ease;
+        }
+
+        .hero h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.4rem;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+            opacity: 0.9;
+            animation: fadeInUp 0.8s ease 0.4s both;
+            line-height: 1.5;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.5s both;
+        }
+
+        .hero-buttons a {
+            padding: 0.6rem 1.3rem;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 2px solid #fff;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem;
+        }
+
+        section {
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            scroll-margin-top: 80px;
+        }
+
+        section:hover {
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.12);
+            transform: translateY(-3px);
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 1.2rem;
+            font-size: 1.8rem;
+            border-bottom: 3px solid transparent;
+            background: linear-gradient(to right, #2c3e50 0%, #3498db 100%) left bottom no-repeat;
+            background-size: 100% 3px;
+            padding-bottom: 0.4rem;
+            display: inline-block;
+        }
+
+        h3 {
+            color: #34495e;
+            margin-top: 1.2rem;
+            margin-bottom: 0.4rem;
+            font-size: 1.1rem;
+        }
+
+        p {
+            margin-bottom: 0.8rem;
+            text-align: justify;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .skill-item {
+            background: linear-gradient(135deg, #ecf0f1 0%, #bdc3c7 100%);
+            padding: 1rem;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .skill-item:hover {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(44, 62, 80, 0.25);
+        }
+
+        /* Project Cards */
+        .project-card {
+            background: linear-gradient(135deg, #fafbfc 0%, #ffffff 100%);
+            padding: 1.3rem;
+            margin: 0.8rem 0;
+            border-left: 4px solid transparent;
+            border-image: linear-gradient(135deg, #2c3e50 0%, #3498db 100%) 1;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateX(8px);
+            box-shadow: 0 4px 20px rgba(44, 62, 80, 0.15);
+        }
+
+        .project-card h3 {
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Certifications Section */
+        .cert-list {
+            list-style: none;
+        }
+
+        .cert-list li {
+            padding: 0.7rem 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .cert-item {
+            cursor: pointer;
+            color: #3498db;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .cert-item:hover {
+            color: #2980b9;
+            transform: translateX(4px);
+        }
+
+        .cert-item::before {
+            content: "🎓";
+            transition: transform 0.3s ease;
+        }
+
+        .cert-item:hover::before {
+            transform: scale(1.1);
+        }
+
+        /* Certificate Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            animation: scaleIn 0.4s ease;
+        }
+
+        .modal-content img {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 5px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: #fff;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: #3498db;
+            transform: scale(1.1);
+        }
+
+        /* Personal Details Grid */
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .detail-item {
+            padding: 0.7rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .detail-item:hover {
+            transform: translateX(3px);
+        }
+
+        .detail-label {
+            font-weight: 600;
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Contact Form - Compact */
+        .contact-form {
+            max-width: 500px;
+            margin: 1.5rem auto;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.7rem;
+            border: 2px solid #e6e9ef;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(44, 62, 80, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero {
+                padding: 2.5rem 1.5rem;
+                min-height: auto;
+            }
+
+            .hero-container {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+
+            .hero-left {
+                flex: none;
+            }
+
+            .profile-photo {
+                width: 180px;
+                height: 180px;
+            }
+
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+
+            .hero h3 {
+                font-size: 1rem;
+            }
+
+            .hero p {
+                font-size: 0.95rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .container {
+                padding: 2rem 1rem;
+            }
+
+            section {
+                padding: 1.5rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+
+            .profile-photo {
+                width: 160px;
+                height: 160px;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <h1>Vedhaa R</h1>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#internships">Internships</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#personal">Personal Details</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Scroll Progress Bar -->
+    <div id="scrollProgress"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-left">
+                <img src="./images/profile.jpeg" alt="Vedhaa R" class="profile-photo">
+            </div>
+            <div class="hero-right">
+                <h2>Hello, I'm Vedhaa R</h2>
+                <h3>Aspiring Software Developer with a Passion for Innovation</h3>
+                <p>Full Stack Developer | UI/UX Enthusiast | Data Scientist</p>
+                <p>Highly motivated and academically strong with keen interest in web development, design, and problem-solving.</p>
+                <div class="hero-buttons">
+                    <a href="mailto:vedhaasrk@gmail.com" class="btn-primary">Email</a>
+                    <a href="https://linkedin.com/in/vedhaa171" target="_blank" class="btn-secondary">LinkedIn</a>
+                    <a href="tel:8825617526" class="btn-secondary">Contact</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- About Section -->
+        <section id="about" class="animate-on-scroll">
+            <h2>Career Objective</h2>
+            <p>I am currently pursuing my BE in Computer Science and Engineering at SRM TRP Engineering College. Highly motivated and academically strong individual with a keen interest in web development, design, data analytics and problem-solving. Seeking to begin my career in a dynamic organization where I can apply my technical and analytical skills, enhance my knowledge, and contribute to impactful real-world projects while evolving into a well-rounded professional.</p>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="animate-on-scroll">
+            <h2>Education</h2>
+            
+            <h3>Bachelor of Engineering in Computer Science and Engineering (BE CSE)</h3>
+            <p><strong>SRM TRP Engineering College, Trichy</strong> (Anna University Affiliated)<br>
+            November 2022 - May 2026 | CGPA: 8.5</p>
+
+            <h3>
+                <span class="cert-item" onclick="openCertificate('images/12th.jpeg')">
+                    12th Standard
+                </span>
+            </h3>
+            <p><strong>Victory Higher Secondary School, Vedaranyam</strong> (Tamil Nadu State Board)<br>
+            June 2021 - May 2022 | Percentage: 85%</p>
+
+            <h3>
+                <span class="cert-item" onclick="openCertificate('images/10th.jpg')">
+                    10th Standard
+                </span>
+            </h3>
+            <p><strong>Victory Higher Secondary School, Vedaranyam</strong> (Tamil Nadu State Board)<br>
+            June 2019 - May 2020 | Percentage: 96%</p>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="animate-on-scroll">
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-item">Python</div>
+                <div class="skill-item">Java</div>
+                <div class="skill-item">HTML5</div>
+                <div class="skill-item">CSS3</div>
+                <div class="skill-item">JavaScript</div>
+                <div class="skill-item">React</div>
+                <div class="skill-item">MySQL</div>
+                <div class="skill-item">AI & Data</div>
+                <div class="skill-item">Figma</div>
+                <div class="skill-item">Canva</div>
+                <div class="skill-item">MongoDB</div>
+                <div class="skill-item">Google Cloud</div>
+                <div class="skill-item">Excel</div>
+                <div class="skill-item">Git & Github</div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="animate-on-scroll">
+            <h2>Projects</h2>
+
+            <div class="project-card">
+                <h3>🎨 Portfolio Builder</h3>
+                <p>Developed a responsive personal portfolio website to showcase my skills, projects, internships, and certifications in a clean and user-friendly layout. Built using modern web technologies with a focus on performance and intuitive UI/UX design. The portfolio provides easy access to my work, achievements, and contact information for recruiters.</p>
+            </div>
+
+            <div class="project-card">
+                <h3>🤖 Adaptive Theme Changing Technology in Chatbot</h3>
+                <p>Developed an intelligent theme adaptation system for chatbot interfaces that leverages NLP and sentiment analysis to understand user emotions in real time. The system dynamically adjusts the chatbot's UI theme based on detected sentiment and user interaction patterns. This adaptive behavior improves user comfort, accessibility, and engagement. The project highlights the integration of AI-driven analysis with user-focused interface design.</p>
+            </div>
+
+            <div class="project-card">
+                <h3>💤 AI-Powered Sleep Pattern Analysis Website</h3>
+                <p>Developed a web-based application that analyzes user sleep data using AI and machine learning techniques. The system identifies sleep patterns, detects irregularities, and provides meaningful insights to improve sleep quality. The project focuses on data-driven analysis, intuitive visualization, and a user-friendly interface.</p>
+            </div>
+
+            <div class="project-card">
+                <h3>📝 Notes Builder Website</h3>
+                <p>Created a comprehensive note-taking web application with features for organizing, searching, and managing notes efficiently with a clean, intuitive interface.</p>
+            </div>
+        </section>
+
+        <!-- Internships Section -->
+        <section id="internships" class="animate-on-scroll">
+            <h2>Internship Experience</h2>
+
+            <h3>
+                <span class="cert-item" onclick="openCertificate('images/vdart.jpeg')">
+                    Full Stack Development Intern
+                </span>
+            </h3>
+            <p><strong>VDart, Trichy</strong><br>
+            Worked as a Full Stack Developer Intern contributing to the development of a live Admin Test Page. Gained comprehensive experience in frontend, backend technologies, database management, and deployment processes.</p>
+
+            <h3>
+                <span class="cert-item" onclick="openCertificate('images/codebind.jpg')">
+                    Web Development Intern
+                </span>
+            </h3>
+            <p><strong>Codebinds Technologies, Trichy</strong><br>
+            Contributed to a Business Management System project using HTML and CSS. Gained hands-on experience in creating responsive and user-friendly web interfaces.</p>
+
+            <h3>
+                <span class="cert-item" onclick="openCertificate('images/ezone.png')">
+                    Software Development Intern
+                </span>
+            </h3>
+            <p><strong>EZONE, Trichy</strong><br>
+            Successfully completed a Software Development Internship, gaining hands-on experience in building and improving real-world applications. Enhanced problem-solving, debugging, and collaboration skills.</p>
+
+            <h3>
+                <span class="cert-item" onclick="openCertificate('images/galwin.jpg')">
+                    Artificial Intelligence Intern
+                </span>
+            </h3>
+            <p><strong>Galwin Technology, Trichy</strong><br>
+            Completed an internship focused on Artificial Intelligence, gaining hands-on experience in developing and implementing AI-based solutions.</p>
+        </section>
+
+        <!-- Certifications Section -->
+        <section id="certifications" class="animate-on-scroll">
+            <h2>Certifications & Training</h2>
+
+            <h3>🎓 Workshops & Training Programs</h3>
+            <ul class="cert-list">
+                <li><span class="cert-item" onclick="openCertificate('images/iot workshop.jpg')">IOT using Python and Raspberry Pi workshop at IIT Madras</span></li>
+                <li><span class="cert-item" onclick="openCertificate('images/nxtwave.jpg')">AI for Students: Build Your Own Generative AI Model workshop by NxtWave and IIT Delhi alumnus Mr. Trivikrama</span></li>
+                <li><span class="cert-item" onclick="openCertificate('images/AI workshop.jpg')">Artificial Intelligence workshop by Top Engineers, Chennai</span></li>
+                <li><span class="cert-item" onclick="openCertificate('images/Andriod.jpg')">Android Development workshop at Codebinds Technologies, Trichy</span></li>
+                <li><span class="cert-item" onclick="openCertificate('images/aptitude.jpg')">Placement Aptitude corporate training at Codebinds Technologies, Trichy</span></li>
+                <li><span class="cert-item" onclick="openCertificate('images/tata.jpeg')">Participated in the preliminary round of the TATA Crucible Campus Quiz 2025</span></li>
+                <li><span class="cert-item" onclick="openCertificate('images/is.jpeg')">Qualified in the CIT2 Aptitude Test conducted by Internship Studio</span></li>
+                <li><span class="cert-item" onclick="openCertificate('images/msoffice.jpeg')">Completed Microsoft Office Essentials, sponsored by the Naan Mudhalvan Program</span></li>
+            </ul>
+
+            <h3>🏆 Certifications & Courses</h3>
+            <ul class="cert-list">
+                <li><span class="cert-item" onclick="openCertificate('images/google-ai.jpg')">Generative AI online course via Google Cloud</span></li>
+                <li><span class="cert-item" onclick="openCertificate('images/lidar.jpg')">LIDAR Data Processing and Applications online course</span></li>
+                <li><span class="cert-item" onclick="openCertificate('images/salesforce.png')">Salesforce Trailhead – Agentblazer Champion: Explored core AI concepts and built a basic agent for task automation</span></li>
+                <li><span class="cert-item" onclick="openCertificate('images/G04.jpeg')">Awarded "Certificate of Distinction" in GREEN Olympiad for Youth by TERI</span></li>
+                <li><span class="cert-item" onclick="openCertificate('images/saylor.jpeg')">Completed Saylor Academy Principles of Management Course</span></li>
+                <li><span class="cert-item" onclick="openCertificate('images/MongoDB.jpeg')">Completed MongoDB Basics for Students certification from MongoDB</span></li>
+                <li><span class="cert-item" onclick="openCertificate('images/hackerrank-sql.jpg')">Achieved HackerRank SQL certification</span></li>
+            </ul>
+
+            <h3>🎨 Extracurricular Activities</h3>
+            <ul class="cert-list">
+                <li>Active member of the Designing Club at college and contributed to creative UI/UX works</li>
+            </ul>
+        </section>
+
+        <!-- Personal Details Section -->
+        <section id="personal" class="animate-on-scroll">
+            <h2>Personal Details</h2>
+            <div class="details-grid">
+                <div class="detail-item">
+                    <div class="detail-label">Full Name:</div>
+                    <div>Vedhaa R</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Email:</div>
+                    <div>vedhaasrk@gmail.com</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Phone:</div>
+                    <div>8825617526</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">LinkedIn:</div>
+                    <div><a href="https://linkedin.com/in/vedhaa171" target="_blank" style="color: #3498db;">linkedin.com/in/vedhaa171</a></div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Date of Birth:</div>
+                    <div>07 / 06 / 2005</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Gender:</div>
+                    <div>Female</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Nationality:</div>
+                    <div>Indian</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Languages Known:</div>
+                    <div>English, Tamil</div>
+                </div>
+            </div>
+            <div style="margin-top: 1.2rem;">
+                <div class="detail-label">Address:</div>
+                <div>4/84, Subramaniyankadu, Thagattur, Vedharanyam, Nagapattinam (dt), Tamil Nadu, 614714</div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="animate-on-scroll">
+            <h2>Get In Touch</h2>
+            <p style="text-align: center; margin-bottom: 1.5rem;">Feel free to reach out for collaborations or just a friendly chat</p>
+            <form class="contact-form" onsubmit="return handleSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </section>
+    </div>
+
+    <!-- Certificate Modal -->
+    <div id="certificateModal" class="modal" onclick="closeModal(event)">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal(event)">&times;</button>
+            <img id="modalImage" src="" alt="Certificate">
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Vedhaa R. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Certificate Modal Functions
+        function openCertificate(imageUrl) {
+            const modal = document.getElementById('certificateModal');
+            const modalImg = document.getElementById('modalImage');
+            modalImg.src = imageUrl;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(event) {
+            if (event.target.classList.contains('modal') || 
+                event.target.classList.contains('close-modal') ||
+                event.currentTarget === event.target) {
+                const modal = document.getElementById('certificateModal');
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Keyboard support for modal
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const modal = document.getElementById('certificateModal');
+                if (modal.classList.contains('active')) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            }
+        });
+
+        // Contact Form Handler
+        function handleSubmit(event) {
+            event.preventDefault();
+            const btn = event.target.querySelector('.submit-btn');
+            const originalText = btn.textContent;
+            btn.textContent = 'Sending...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.textContent = 'Message Sent!';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.disabled = false;
+                    event.target.reset();
+                }, 2000);
+            }, 1000);
+            
+            return false;
+        }
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (window.scrollY / windowHeight) * 100;
+            document.getElementById('scrollProgress').style.width = scrolled + '%';
+        });
+
+        // Intersection Observer for Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('.animate-on-scroll').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+
+</body>
+</html>
